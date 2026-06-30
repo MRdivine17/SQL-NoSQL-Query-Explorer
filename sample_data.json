@@ -1,0 +1,12 @@
+{
+  "products": [
+    { "name": "Wireless Mouse", "category": "Electronics", "price": 799.00 },
+    { "name": "Office Chair",   "category": "Office",      "price": 6499.00 }
+  ],
+  "employees": [
+    { "name": "Priya Nair", "department": "Sales", "hire_date": "2025-01-10" }
+  ],
+  "sales": [
+    { "product_id": 1, "employee_id": 1, "quantity": 2, "total_amount": 1598.00, "sale_date": "2026-06-20" }
+  ]
+}

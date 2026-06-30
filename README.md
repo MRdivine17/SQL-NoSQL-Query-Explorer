@@ -260,6 +260,36 @@ streamlit run app.py --server.port 8501
 > Windows note: if `₹`/Unicode errors appear in a terminal, prefix the backend command with
 > `PYTHONIOENCODING=utf-8` (bash) or `$env:PYTHONIOENCODING="utf-8"` (PowerShell).
 
+### Adding your own data
+
+`add_data.py` **appends** rows into **both** databases at once (Postgres + Mongo, kept
+in sync — Postgres assigns the id, the same id is mirrored to Mongo). It does **not** wipe
+existing data.
+
+```bash
+# Option A — edit DEFAULT_DATA at the top of add_data.py, then:
+python add_data.py
+
+# Option B — put your rows in a JSON file (template: sample_data.json) and pass it:
+python add_data.py sample_data.json
+```
+
+JSON shape (any section can be omitted):
+```json
+{
+  "products":  [ { "name": "Wireless Mouse", "category": "Electronics", "price": 799.00 } ],
+  "employees": [ { "name": "Priya Nair", "department": "Sales", "hire_date": "2025-01-10" } ],
+  "sales":     [ { "product_id": 1, "employee_id": 1, "quantity": 2,
+                   "total_amount": 1598.00, "sale_date": "2026-06-20" } ]
+}
+```
+
+- For `sales`, `product_id` / `employee_id` must reference rows that already exist
+  (seeded, or added earlier in the same run — products/employees are inserted first).
+- Data persists in the Docker volumes (`pgdata`, `mongodata`).
+- To wipe and re-seed instead of append: `python -m db.seed` and `python -m db.seed_mongo`
+  (these **drop** existing data).
+
 **Regenerate the slide deck:** `python -m scripts.gen_slides`
 
 ### Configuration (`.env`)
