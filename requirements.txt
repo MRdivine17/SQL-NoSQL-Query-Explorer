@@ -1,0 +1,14 @@
+# Floors, not exact pins — your interpreter is Python 3.14, so let pip pick
+# wheels that ship 3.14 support. Tighten these once you've confirmed a working set.
+fastapi>=0.115
+uvicorn[standard]>=0.34
+langgraph>=0.2.60
+openai>=1.50
+chromadb>=0.5.20
+psycopg2-binary>=2.9.10
+pymongo>=4.10
+python-dotenv>=1.0
+faker>=33.0
+streamlit>=1.41
+requests>=2.32
+pandas>=2.2
